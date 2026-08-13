@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Session02Ex02ApplicationTests {
+class Session02Ex03ApplicationTests {
 
     @Test
     void contextLoads() {

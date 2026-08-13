@@ -13,7 +13,7 @@ import java.util.List;
  * Chú thích @RestController tiếp nhận các Yêu cầu HTTP và trả về dữ liệu dạng JSON
  */
 @RestController
-@RequestMapping("/employees")
+@RequestMapping("/api/employees")
 public class EmployeeController {
 
     // Tiêm @Autowired EmployeeService vào Controller
