@@ -2,10 +2,10 @@ package com.re.session02_ex02.repository;
 
 import com.re.session02_ex02.model.entity.Employee;
 import org.springframework.stereotype.Repository;
-
+import com.re.session02_ex02.model.dto.EmployeeFilter;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Optional;
 /**
  * Chú thích @Repository báo cho Spring Boot biết đây là tầng truy xuất dữ liệu
  */
@@ -26,5 +26,44 @@ public class EmployeeRepository {
      */
     public List<Employee> findAll() {
         return employeeList;
+    }
+    //Tìm nhân viên theo ID
+
+    public Optional<Employee> findById(Long id) {
+        return employeeList.stream()
+                .filter(emp -> emp.getId().equals(id))
+                .findFirst();
+    }
+
+    /**
+     * Tìm kiếm nhân viên theo tên (Không phân biệt hoa thường)
+     */
+    public List<Employee> findByName(String name) {
+        List<Employee> result = new ArrayList<>();
+        for (Employee emp : employeeList) {
+            if (name != null && emp.getFullName().toLowerCase().contains(name.toLowerCase())) {
+                result.add(emp);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Lọc nhân viên nâng cao kết hợp cả tên và phòng ban
+     */
+    public List<Employee> filterEmployees(EmployeeFilter filter) {
+        List<Employee> result = new ArrayList<>();
+        for (Employee emp : employeeList) {
+            boolean matchName = (filter.getName() == null || filter.getName().trim().isEmpty())
+                    || emp.getFullName().toLowerCase().contains(filter.getName().toLowerCase());
+
+            boolean matchDept = (filter.getDepartment() == null || filter.getDepartment().trim().isEmpty())
+                    || emp.getDepartment().equalsIgnoreCase(filter.getDepartment());
+
+            if (matchName && matchDept) {
+                result.add(emp);
+            }
+        }
+        return result;
     }
 }
