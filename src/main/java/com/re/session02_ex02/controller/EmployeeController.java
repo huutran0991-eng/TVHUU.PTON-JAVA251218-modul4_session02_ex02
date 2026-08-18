@@ -30,6 +30,7 @@ public class EmployeeController {
     public List<Employee> getAllEmployees() {
         return employeeService.getAllEmployees();
     }
+
     /**
      * API 1: Lấy chi tiết nhân viên theo ID
      * URL: GET http://localhost:8080/api/employees/1
@@ -62,5 +63,43 @@ public class EmployeeController {
     @GetMapping("/filter")
     public List<Employee> filterEmployees(@ModelAttribute EmployeeFilter filter) {
         return employeeService.filterEmployees(filter);
+    }
+
+    /**
+     * API 4: Thêm mới nhân viên
+     * URL: POST http://localhost:8080/api/employees
+     * Annotation @RequestBody chuyển đổi JSON từ Client thành Object Employee
+     */
+    @PostMapping
+    public ResponseEntity<Employee> createEmployee(@RequestBody Employee employee) {
+        Employee createdEmployee = employeeService.createEmployee(employee);
+        return ResponseEntity.ok(createdEmployee);
+    }
+
+    /**
+     * API 5: Cập nhật nhân viên
+     * URL: PUT http://localhost:8080/api/employees/{id}
+     * Kết hợp @PathVariable (lấy ID cần sửa) và @RequestBody (lấy thông tin mới)
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<Employee> updateEmployee(@PathVariable Long id, @RequestBody Employee employeeInfo) {
+        Employee updatedEmployee = employeeService.updateEmployee(id, employeeInfo);
+        if (updatedEmployee != null) {
+            return ResponseEntity.ok(updatedEmployee);
+        }
+        return ResponseEntity.notFound().build(); // Trả về 404 nếu ID không tồn tại
+    }
+
+    /**
+     * API 6: Xóa nhân viên
+     * URL: DELETE http://localhost:8080/api/employees/{id}
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
+        boolean isDeleted = employeeService.deleteEmployee(id);
+        if (isDeleted) {
+            return ResponseEntity.noContent().build(); // Trả về 204 No Content (Xóa thành công, không cần trả data)
+        }
+        return ResponseEntity.notFound().build(); // Trả về 404 nếu ID không tồn tại
     }
 }

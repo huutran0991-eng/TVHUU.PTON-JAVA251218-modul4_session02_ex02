@@ -66,4 +66,18 @@ public class EmployeeRepository {
         }
         return result;
     }
+    /**
+     * Hàm lưu nhân viên (Dùng chung cho cả thêm mới)
+     */
+    public void save(Employee employee) {
+        employeeList.add(employee);
+    }
+
+    /**
+     * Hàm xóa nhân viên theo ID
+     */
+    public void deleteById(Long id) {
+        // removeIf sẽ xóa phần tử nếu điều kiện trả về true
+        employeeList.removeIf(emp -> emp.getId().equals(id));
+    }
 }
